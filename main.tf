@@ -122,9 +122,10 @@ resource "aws_api_gateway_method_settings" "settings" { #trivy:ignore:AVD-AWS-01
 }
 
 resource "aws_api_gateway_domain_name" "this" {
-  domain_name     = var.hostname
-  certificate_arn = module.certificate.arn
-  security_policy = "SecurityPolicy_TLS13_1_3_2025_09"
+  domain_name          = var.hostname
+  certificate_arn      = module.certificate.arn
+  security_policy      = "SecurityPolicy_TLS13_1_3_2025_09"
+  endpoint_access_mode = "STRICT"
 }
 
 resource "aws_api_gateway_base_path_mapping" "this" {
